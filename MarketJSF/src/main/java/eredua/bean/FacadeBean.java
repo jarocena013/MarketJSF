@@ -1,8 +1,12 @@
 package eredua.bean;
 
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.Persistence;
+
 import businessLogic.BLFacade;
+
 import businessLogic.BLFacadeImplementation;
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 
 public class FacadeBean {
 	private static FacadeBean singleton = new FacadeBean();
@@ -10,7 +14,8 @@ public class FacadeBean {
 
 	private FacadeBean() {
 		try {
-			facadeInterface = new BLFacadeImplementation(new DataAccess());
+			EntityManagerFactory emf = Persistence.createEntityManagerFactory("iraunkortasuna");
+			facadeInterface = new BLFacadeImplementation(new HibernateDataAccess(emf));
 		} catch (Exception e) {
 			System.out.println("FacadeBean: negozioaren logika sortzean errorea: " + e.getMessage());
 		}

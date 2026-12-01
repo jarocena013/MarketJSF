@@ -1,6 +1,7 @@
 package eredua.bean;
 
 import java.io.File;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 import businessLogic.BLFacade;
+import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -167,10 +169,15 @@ public class CreateSaleBean implements Serializable {
 			// Salmenta sortu
 			BLFacade facade = FacadeBean.getBusinessLogic();
 
-			facade.createSale(izena, deskripzioa, ezenb, prezioa, date, email, targetFile);
+			Sale sale = facade.createSale(izena, deskripzioa, ezenb, prezioa, date, email, targetFile);
+
+			if (sale == null) {
+			    throw new Exception("Salmenta ez da datu-basean gorde");
+			}
 
 			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage(FacesMessage.SEVERITY_INFO, "Salmenta berria arazorik gabe sortu da", null));
+			    new FacesMessage(FacesMessage.SEVERITY_INFO,
+			    "Salmenta berria arazorik gabe sortu da", null));
 
 			// Formularioa garbitu
 			izena = null;
