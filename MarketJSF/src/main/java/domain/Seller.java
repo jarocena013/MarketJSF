@@ -1,6 +1,7 @@
 package domain;
 
 import java.io.File;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
@@ -11,6 +12,7 @@ import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlID;
 import javax.xml.bind.annotation.XmlIDREF;
+
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @Entity
@@ -25,7 +27,7 @@ public class Seller implements Serializable {
 	private String email;
 	private String name; 
 	@XmlIDREF
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(targetEntity=Sale.class,cascade= {CascadeType.REMOVE,CascadeType.PERSIST},mappedBy="seller", fetch=FetchType.EAGER) 
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
