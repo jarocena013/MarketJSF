@@ -31,7 +31,7 @@ public class HibernateDataAccess {
 	private  EntityManagerFactory emf;
     private static final int baseSize = 160;
 
-	private static final String basePath="src/main/resources/images/";
+    private String basePath = "C:/MarketJSF/images/";
 
 	 public HibernateDataAccess(EntityManagerFactory emf) {
 	        this.emf = emf;

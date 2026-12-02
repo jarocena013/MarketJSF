@@ -95,7 +95,7 @@ public class QuerySaleBean implements Serializable {
 		}
 
 		try {
-			File file = new File("src/main/resources/images/" + sale.getFile());
+			File file = new File("C:/MarketJSF/images/" + sale.getFile());
 
 			if (!file.exists()) {
 				System.out.println("No se encuentra la imagen: " + file.getAbsolutePath());

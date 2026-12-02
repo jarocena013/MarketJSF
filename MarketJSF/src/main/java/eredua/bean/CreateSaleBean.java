@@ -35,7 +35,7 @@ public class CreateSaleBean implements Serializable {
 	private List<String> egoerak;
 	private String egoera;
 	private UploadedFile uploadedFile; // Irudia jasotzeko aldagaia
-	private static final String IMAGE_PATH = "src/main/resources/images/";
+	private static final String IMAGE_PATH = "C:/MarketJSF/images/";
 
 	public String getIzena() {
 		return izena;
@@ -123,6 +123,16 @@ public class CreateSaleBean implements Serializable {
 		String fileName = UUID.randomUUID().toString() + extension;
 
 		File directory = new File(IMAGE_PATH);
+
+		System.out.println("Directorio de trabajo: "
+		        + System.getProperty("user.dir"));
+
+		System.out.println("Ruta absoluta de imágenes: "
+		        + directory.getAbsolutePath());
+
+		System.out.println("¿Existe?: " + directory.exists());
+
+		System.out.println("¿Escribible?: " + directory.canWrite());
 
 		if (!directory.exists() && !directory.mkdirs()) {
 			throw new IOException("Ezin izan da irudien karpeta sortu");
