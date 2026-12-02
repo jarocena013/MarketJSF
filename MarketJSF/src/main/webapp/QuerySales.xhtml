@@ -24,29 +24,48 @@
 
 		<p>
 			<h:commandButton value="Bilatu" action="#{querySale.searchSales()}" />
-			<h:commandButton value="Itxi" action="Sarrera.xhtml"
-				immediate="true" onclick="if (!confirm('Ziur zaude?')) return false" />
+			<h:commandButton value="Itxi" action="Sarrera.xhtml" immediate="true"
+				onclick="if (!confirm('Ziur zaude?')) return false" />
 		</p>
 
+
 		<p:dataTable id="saletaula" value="#{querySale.results}" var="item"
-    selectionMode="single" selection="#{querySale.sale}" border="1"
-    rowKey="#{item.saleNumber}">
-    
-    <f:facet name="header">Izen horrekin aurkitutako Saleak:</f:facet>
-    
-    <p:column headerText="Izena">#{item.title}</p:column>
-    <p:column headerText="Deskripzioa">#{item.description}</p:column>
-    <p:column headerText="Prezioa">#{item.price}</p:column>
-    <p:column headerText="Seller izena">#{item.seller.name}</p:column>
-    
-    <p:column headerText="Ekintzak">
-        <p:commandButton value="Ikusi xehetasunak" 
-                         action="#{querySale.xehetasunakIkusi()}" 
-                         update="@form">
-            <f:setPropertyActionListener value="#{item}" target="#{querySale.sale}" />
-        </p:commandButton>
+			selectionMode="single" selection="#{querySale.sale}"
+			rowKey="#{item.saleNumber}" style="width:100%; table-layout:fixed;"
+			styleClass="sales-table">
+
+			<f:facet name="header">
+        Izen horrekin aurkitutako Saleak:
+    </f:facet>
+
+			<p:column headerText="Izena" style="width:18%;">
+        #{item.title}
     </p:column>
-</p:dataTable>
+
+			<p:column headerText="Deskripzioa" style="width:24%;">
+        #{item.description}
+    </p:column>
+
+			<p:column headerText="Prezioa" style="width:12%;">
+        #{item.price}
+    </p:column>
+
+			<p:column headerText="Seller izena" style="width:20%;">
+        #{item.seller.name}
+    </p:column>
+
+			<p:column headerText="Ekintzak" style="width:26%;">
+				<p:commandButton value="Xehetasunak"
+					action="#{querySale.xehetasunakIkusi()}" update="@form"
+					style="width:100%; white-space:nowrap; font-size:12px; padding:8px 4px; box-sizing:border-box;">
+
+					<f:setPropertyActionListener value="#{item}"
+						target="#{querySale.sale}" />
+				</p:commandButton>
+			</p:column>
+
+		</p:dataTable>
+
 	</h:form>
 </h:body>
 </html>
