@@ -153,9 +153,7 @@ public class CreateSaleBean implements Serializable {
 	/**
 	 * Salmenta berria sortzen du.
 	 */
-	public void create() {
-
-		String email = "seller1@gmail.com";
+	public void create(String email) {
 
 		File targetFile = null;
 

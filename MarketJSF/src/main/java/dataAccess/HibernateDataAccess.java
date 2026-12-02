@@ -2,6 +2,7 @@ package dataAccess;
 
 import java.awt.Graphics2D;
 
+
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -155,6 +156,31 @@ public class HibernateDataAccess {
         g.drawImage(originalImage, 0, 0, baseSize, baseSize, null);
         g.dispose();
         return resizedImage;
+    }
+	public boolean checkLogin(String email, String password) {
+        Seller seller = db.find(Seller.class, email);
+        if (seller != null && seller.getPassword().equals(password)) {
+            return true;
+        }
+        return false;
+    }
+
+    public void registerSeller(String email, String password) throws Exception {
+        Seller existing = db.find(Seller.class, email);
+        if (existing != null) {
+            throw new Exception("Erabiltzailea lehendik existitzen da");
+        }
+        try {
+            db.getTransaction().begin();
+            Seller newDriver = new Seller(email, password);
+            db.persist(newDriver);
+            db.getTransaction().commit();
+        } catch (Exception e) {
+            if (db.getTransaction().isActive()) {
+                db.getTransaction().rollback();
+            }
+            throw e;
+        }
     }
 	
 	

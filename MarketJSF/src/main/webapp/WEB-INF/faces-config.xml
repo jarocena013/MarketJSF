@@ -12,19 +12,18 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 	</application>
 
 	<navigation-rule>
-		<display-name>sarrera</display-name>
-		<from-view-id>/Sarrera.xhtml</from-view-id>
-		<navigation-case>
-			<from-outcome>createSale</from-outcome>
-			<to-view-id>/CreateSale.xhtml</to-view-id>
-		</navigation-case>
+		<from-view-id>*</from-view-id>
 		<navigation-case>
 			<from-outcome>querySales</from-outcome>
 			<to-view-id>/QuerySales.xhtml</to-view-id>
 		</navigation-case>
 		<navigation-case>
-			<from-outcome>salezehatz</from-outcome>
-			<to-view-id>/SaleZehatz.xhtml</to-view-id>
+			<from-outcome>createSale</from-outcome>
+			<to-view-id>/CreateSale.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>home</from-outcome>
+			<to-view-id>/Sarrera.xhtml</to-view-id>
 		</navigation-case>
 	</navigation-rule>
 

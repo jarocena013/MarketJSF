@@ -49,7 +49,7 @@
 
 		</p:panelGrid>
 
-		<p:commandButton value="Sortu" action="#{createSale.create()}"
+		<p:commandButton value="Sortu" action="#{createSale.create(loginBean.email)}"
 			ajax="false" />
 		<h:commandButton value="Itxi" action="Sarrera.xhtml" immediate="true"
 			onclick="if (!confirm('Ziur zaude?')) return false" />
