@@ -33,7 +33,7 @@ public class LoginBean implements Serializable {
 			
 			msg = "Ongi erregistratuta"; 
 			context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Success", msg));
-			return "home"; 
+			return "Login.xhtml"; 
 			
 		} catch (Exception e) {
 			msg = e.getMessage(); 

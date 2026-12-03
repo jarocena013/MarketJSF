@@ -15,7 +15,8 @@
 
             <h:commandButton value="Salmenta sortu" action="createSale" styleClass="btn" />
             <h:commandButton value="Salmentak ikusi" action="querySales" styleClass="btn" />
-            <h:commandButton value="Logout" action="#{loginBean.logout()}" styleClass="btn" />
+            <h:commandButton value="Logout" action="#{loginBean.logout()}" styleClass="btn"
+            onclick="if (!confirm('Ziur zaude?')) return false" />
             
         </h:form>
     </div>
