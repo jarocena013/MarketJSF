@@ -15,6 +15,7 @@ import jakarta.inject.Named;
 public class LoginBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private String email;
+	private String name;
 	private String password;
 
 	public String register() {
@@ -28,7 +29,7 @@ public class LoginBean implements Serializable {
 
 		try {
 			
-			FacadeBean.getBusinessLogic().registerDriver(email, password);
+			FacadeBean.getBusinessLogic().registerDriver(email,name, password);
 			
 			
 			msg = "Ongi erregistratuta"; 
@@ -49,14 +50,14 @@ public class LoginBean implements Serializable {
 	    
 	    if (!loginOk) {
 	        String msg = "Errorea login egitean";
-	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", msg));
+	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Errorea login egitean", msg));
 	        return null; 
 	    } else {
 	       
 	        this.password = null; 
 	        
 	        String msg = "Login ongi burutua";
-	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Success", msg));
+	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Login ongi burutu da", msg));
 	        
 	        return "Menua"; 
 	    }
@@ -90,5 +91,14 @@ public class LoginBean implements Serializable {
 	public void setPassword(String password) {
 		this.password = password;
 	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+	
 
 }

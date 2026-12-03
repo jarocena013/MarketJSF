@@ -165,14 +165,14 @@ public class HibernateDataAccess {
         return false;
     }
 
-    public void registerSeller(String email, String password) throws Exception {
+    public void registerSeller(String email,String name, String password) throws Exception {
         Seller existing = db.find(Seller.class, email);
         if (existing != null) {
             throw new Exception("Erabiltzailea lehendik existitzen da");
         }
         try {
             db.getTransaction().begin();
-            Seller newDriver = new Seller(email, password);
+            Seller newDriver = new Seller(email,name, password);
             db.persist(newDriver);
             db.getTransaction().commit();
         } catch (Exception e) {

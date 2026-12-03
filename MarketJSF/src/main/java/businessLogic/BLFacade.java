@@ -56,6 +56,6 @@ public interface BLFacade {
 
 	public boolean checkLogin(String email, String password);
 
-	public void registerDriver(String email, String password) throws Exception;
+	public void registerDriver(String email,String name, String password) throws Exception;
 
 }

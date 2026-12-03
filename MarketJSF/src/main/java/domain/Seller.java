@@ -36,9 +36,9 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String password) {
+	public Seller(String email,String name, String password) {
 		this.email = email;
-		this.name= email;
+		this.name= name;
 		this.password = password;
 	}
 

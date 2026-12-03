@@ -108,10 +108,10 @@ public class BLFacadeImplementation implements BLFacade {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public void registerDriver(String email, String password) throws Exception {
+	public void registerDriver(String email,String name, String password) throws Exception {
 		dbManager.open();
 		try {
-			dbManager.registerSeller(email, password);
+			dbManager.registerSeller(email,name, password);
 		} finally {
 			dbManager.close();
 		}
