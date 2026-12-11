@@ -19,7 +19,7 @@ import java.io.IOException;
 
 /**
  * It implements the business logic as a web service.
- */
+ */ 
 public class BLFacadeImplementation implements BLFacade {
 	private static final int baseSize = 160;
 
@@ -115,6 +115,14 @@ public class BLFacadeImplementation implements BLFacade {
 		} finally {
 			dbManager.close();
 		}
+	}
+
+	@Override
+	public List<Sale> getSalesDate(Date desc) {
+		dbManager.open();
+		List<Sale> rides = dbManager.getSalesDate(desc);
+		dbManager.close();
+		return rides;
 	}
 
 }

@@ -189,4 +189,17 @@ public class HibernateDataAccess {
 		db.close();
 		System.out.println("DataAcess closed");
 	}
+	public List<Sale> getSalesDate(Date desc) {
+		System.out.println(">> DataAccess: getProducts=> from= "+desc);
+
+		List<Sale> res = new ArrayList<Sale>();	
+		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.pubDate =?1",Sale.class);   
+		query.setParameter(1,desc);
+		
+		List<Sale> sales = query.getResultList();
+	 	 for (Sale sale:sales){
+		   res.add(sale);
+		  }
+	 	return res;
+	}
 }

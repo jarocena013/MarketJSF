@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf17948298126630" configfile="/MarketJSF/src/main/webapp/WEB-INF/faces-config.xml">
-  <nodes xsi:type="pageflow:PFPage" name="sarrera" x="122" y="370" id="pf17948298255301" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf17948298255302 pf17948298255313 pf17948298463916" path="/Sarrera.xhtml"/>
-  <nodes xsi:type="pageflow:PFPage" name="CreateSale.xhtml" x="338" y="178" id="pf17948298255314" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf17948298255302" path="/CreateSale.xhtml"/>
-  <nodes xsi:type="pageflow:PFPage" name="QuerySales.xhtml" x="338" y="562" id="pf17948298255315" referenceLink="//@navigationRule.0/@navigationCase.1/@toViewId|" inlinks="pf17948298255313" path="/QuerySales.xhtml"/>
-  <nodes xsi:type="pageflow:PFPage" name="SaleZehatz.xhtml" id="pf17948298463927" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" inlinks="pf17948298463916" path="/SaleZehatz.xhtml"/>
-  <links id="pf17948298255302" target="pf17948298255314" source="pf17948298255301" outcome="createSale"/>
-  <links id="pf17948298255313" target="pf17948298255315" source="pf17948298255301" outcome="querySales"/>
-  <links id="pf17948298463916" target="pf17948298463927" source="pf17948298255301" outcome="salezehatz"/>
+  <nodes xsi:type="pageflow:PFPage" name="sarrera" x="338" y="178" id="pf17948298255301" referenceLink="//@navigationRule.0/@navigationCase.3/@toViewId|" inlinks="pf17969772808420" path="/Sarrera.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="CreateSale.xhtml" x="338" y="562" id="pf17948298255314" referenceLink="//@navigationRule.0/@navigationCase.1/@toViewId|" inlinks="pf17969772808441" path="/CreateSale.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="QuerySales.xhtml" x="338" y="946" id="pf17948298255315" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf17969772808442" path="/QuerySales.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="SaleZehatz.xhtml" x="122" y="178" id="pf17948298463927" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" path="/SaleZehatz.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="*" x="122" y="562" id="pf17969772808443" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf17969772808442 pf17969772808441 pf17969772808420 pf17969772808444" path="*"/>
+  <nodes xsi:type="pageflow:PFPage" name="querySalesDate.xhtml" id="pf17969772808455" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" inlinks="pf17969772808444" path="/querySalesDate.xhtml"/>
+  <links id="pf17969772808442" target="pf17948298255315" source="pf17969772808443" outcome="querySales"/>
+  <links id="pf17969772808441" target="pf17948298255314" source="pf17969772808443" outcome="createSale"/>
+  <links id="pf17969772808420" target="pf17948298255301" source="pf17969772808443" outcome="home"/>
+  <links id="pf17969772808444" target="pf17969772808455" source="pf17969772808443" outcome="querySalesDate"/>
 </pageflow:Pageflow>
