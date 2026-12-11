@@ -37,7 +37,17 @@ public class QuerySaleBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private String izena;
+	private Date date;
 	private List<Sale> results;
+	private List<Sale> resultsDate;
+	public List<Sale> getResultsDate() {
+		return resultsDate;
+	}
+
+	public void setResultsDate(List<Sale> resultsDate) {
+		this.resultsDate = resultsDate;
+	}
+
 	private Sale sale;
 
 	@PostConstruct
@@ -62,6 +72,22 @@ public class QuerySaleBean implements Serializable {
 					new FacesMessage(FacesMessage.SEVERITY_INFO, null, msgBody));
 		}
 	}
+	public void searchSalesDate() {
+		if (FacadeBean.getBusinessLogic() == null) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "DB not available."));
+			return;
+		}
+		this.resultsDate = FacadeBean.getBusinessLogic().getSalesDate(date);
+
+		if (this.resultsDate == null || this.resultsDate.isEmpty()) {
+			// SOLUCIÓN: Eliminamos el ResourceBundle y usamos un texto fijo sin
+			// dependencias externas
+			String msgBody = "Ez dago salmentarik baldintza horiekin";
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_INFO, null, msgBody));
+		}
+	}
 
 	public String getIzena() {
 		return izena;
@@ -77,6 +103,15 @@ public class QuerySaleBean implements Serializable {
 
 	public void setResults(List<Sale> results) {
 		this.results = results;
+	}
+	
+
+	public Date getDate() {
+		return date;
+	}
+
+	public void setDate(Date date) {
+		this.date = date;
 	}
 
 	public String xehetasunakIkusi() {

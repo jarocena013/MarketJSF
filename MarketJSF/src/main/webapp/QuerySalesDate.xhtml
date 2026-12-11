@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Sale bilatzailea dataren menpe</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h:form id="nireForm">
+		<h3>Sale bilatzailea dataren menpe</h3>
+		<h:messages id="mezuak" styleClass="info-msg" globalOnly="true" />
+
+		<table>
+			<tr>
+				<td>Sale data:</td>
+				<td><h:outputLabel for="date"/>
+			<p:calendar id="date" value="#{querySale.date}"
+				label="Publikazio eguna" required="true" showIcon="true"
+				pattern="dd/MM/yyyy" />
+			<h:message for="date" style="color:red" /></td>
+				<td><h:message for="saledata" style="color:red" /></td>
+			</tr>
+		</table>
+
+		<p>
+			<h:commandButton value="Bilatu" action="#{querySale.searchSalesDate()}" />
+			<h:commandButton value="Itxi" action="Menua.xhtml" immediate="true"
+				onclick="if (!confirm('Ziur zaude?')) return false" />
+		</p>
+
+
+		<p:dataTable id="saletaula" value="#{querySale.resultsDate}" var="item"
+			selectionMode="single" selection="#{querySale.sale}"
+			rowKey="#{item.saleNumber}" style="width:100%; table-layout:fixed;"
+			styleClass="sales-table">
+
+			<f:facet name="header">
+        Data horrekin aurkitutako Saleak:
+    </f:facet>
+
+			<p:column headerText="Izena" style="width:18%;">
+        #{item.title}
+    </p:column>
+
+			<p:column headerText="Deskripzioa" style="width:24%;">
+        #{item.description}
+    </p:column>
+
+			<p:column headerText="Prezioa" style="width:12%;">
+        #{item.price}
+    </p:column>
+
+			<p:column headerText="Seller izena" style="width:20%;">
+        #{item.seller.name}
+    </p:column>
+
+			<p:column headerText="Ekintzak" style="width:26%;">
+				<p:commandButton value="Xehetasunak"
+					action="#{querySale.xehetasunakIkusi()}" update="@form"
+					style="width:100%; white-space:nowrap; font-size:12px; padding:8px 4px; box-sizing:border-box;">
+
+					<f:setPropertyActionListener value="#{item}"
+						target="#{querySale.sale}" />
+				</p:commandButton>
+			</p:column>
+
+		</p:dataTable>
+
+	</h:form>
+</h:body>
+</html>
