@@ -1,6 +1,8 @@
 package eredua.bean;
 
 import javax.persistence.EntityManagerFactory;
+
+
 import javax.persistence.Persistence;
 
 import businessLogic.BLFacade;
